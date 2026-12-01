@@ -6,7 +6,7 @@ hide:
 
 <div class="project-hero project-hero--admin" markdown>
 
-## 🖥️ Afendar Admin
+## <i class="fa-solid fa-desktop"></i> Afendar Admin
 
 Interface d'administration permettant de gérer et configurer les différentes fonctionnalités de la plateforme Afendar.
 

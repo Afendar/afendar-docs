@@ -107,12 +107,10 @@ hide:
 
 #### Profil utilisateur
 
-- [ ] Créer la page `/account/profile`.
+- [x] Créer la page `/account/profile`.
 - [ ] Permettre de choisir un pseudonyme.
 - [ ] Permettre de choisir un avatar.
-- [ ] Ajouter une biographie.
 - [ ] Permettre de modifier les informations du profil.
-- [ ] Ajouter les paramètres de visibilité.
 
 #### Tableau de bord
 
@@ -151,7 +149,7 @@ hide:
 
 #### Catalogue
 
-- [ ] Améliorer la page `/games`.
+- [x] Améliorer la page `/games`.
 - [ ] Créer des catégories de jeux.
 - [ ] Ajouter les filtres.
 - [ ] Ajouter la recherche.
@@ -194,14 +192,14 @@ hide:
 
 #### Favoris
 
-- [ ] Ajouter un bouton « Ajouter aux favoris ».
+- [x] Ajouter un bouton « Ajouter aux favoris ».
 - [ ] Créer `/account/favorites`.
 - [ ] Enregistrer les favoris en base de données.
 - [ ] Permettre de retirer un jeu des favoris.
 
 #### Jeux suivis
 
-- [ ] Ajouter un bouton « Suivre ce jeu ».
+- [x] Ajouter un bouton « Suivre ce jeu ».
 - [ ] Créer `/account/following`.
 - [ ] Enregistrer les jeux suivis.
 - [ ] Préparer les notifications liées aux jeux suivis.
@@ -220,7 +218,6 @@ hide:
 - [ ] Afficher le nombre total de reviews.
 - [ ] Ajouter le tri des reviews.
 - [ ] Ajouter le signalement d'une review.
-- [ ] Prévoir le badge « Joueur vérifié » uniquement si le statut peut être confirmé.
 
 #### Release 0.5
 
@@ -265,7 +262,7 @@ hide:
 - [ ] Afficher les dernières publications.
 - [ ] Afficher les dernières suggestions.
 - [ ] Afficher les dernières discussions.
-- [ ] Créer une page communautaire publique.
+- [x] Créer une page communautaire publique.
 
 #### Release 0.6
 
@@ -284,7 +281,7 @@ hide:
 
 #### Arcade
 
-- [ ] Créer la page `/arcade`.
+- [x] Créer la page `/arcade`.
 - [ ] Créer un catalogue de mini-jeux.
 - [ ] Créer une fiche par mini-jeu.
 - [ ] Ajouter les instructions de jeu.
@@ -302,12 +299,8 @@ hide:
 
 #### Classements
 
-- [ ] Créer `/arcade/leaderboards`.
 - [ ] Ajouter les classements par mini-jeu.
-- [ ] Ajouter les classements hebdomadaires.
-- [ ] Ajouter les classements généraux.
-- [ ] Afficher les profils des joueurs.
-- [ ] Créer `/account/scores`.
+- [ ] Ajouter le meilleur score sur les minijeux passés.
 
 #### Mini-jeu hebdomadaire
 
@@ -412,7 +405,7 @@ hide:
 
 #### Live
 
-- [ ] Améliorer la page `/live`.
+- [x] Améliorer la page `/live`.
 - [ ] Afficher le statut Twitch en direct.
 - [ ] Intégrer le lecteur Twitch.
 - [ ] Ajouter les liens YouTube.
@@ -422,7 +415,7 @@ hide:
 
 #### Blog
 
-- [ ] Améliorer la page `/blog`.
+- [x] Améliorer la page `/blog`.
 - [ ] Ajouter des catégories.
 - [ ] Ajouter les images de couverture.
 - [ ] Ajouter les articles mis en avant.
@@ -440,7 +433,6 @@ hide:
 #### Accueil
 
 - [ ] Ajouter un jeu à la une.
-- [ ] Ajouter le mini-jeu de la semaine.
 - [ ] Ajouter le dernier changelog.
 - [ ] Ajouter le statut Twitch.
 - [ ] Ajouter les dernières actualités.
@@ -528,6 +520,7 @@ hide:
 - [ ] Finaliser la politique de confidentialité.
 - [ ] Finaliser les conditions d'utilisation.
 - [ ] Vérifier les mécanismes de suppression de compte et les demandes liées aux données personnelles.
+- [ ] Mise à jour des dépendances pour ne plus avoir de CVE
 
 #### Référencement et communication
 
@@ -536,7 +529,6 @@ hide:
 - [ ] Vérifier le sitemap XML.
 - [ ] Vérifier les fichiers robots.txt.
 - [ ] Préparer les annonces de lancement.
-- [ ] Préparer une page de présentation d'Afendar.
 - [ ] Préparer les visuels de lancement.
 
 #### Mise en production
@@ -620,9 +612,55 @@ Pour chaque version mensuelle :
 
 ---
 
+## Bêta-testeurs
+
+### Mail d'exemple
+
+```
+Objet : Bienvenue dans le programme Bêta-Testeurs Afendar-Games – Confirmation d'inscription
+
+Bonjour [Prénom],
+
+Merci beaucoup pour votre intérêt envers Afendar-Games ! Nous sommes ravis de vous inviter à rejoindre notre communauté de bêta-testeurs.
+
+En intégrant ce programme, vous aurez accès en avant-première à la plateforme web Afendar-Games ainsi qu'aux prochains jeux que nous développons, afin de nous aider à les améliorer grâce à vos retours.
+
+Avant de vous envoyer vos premiers accès, et afin de respecter le Règlement Général sur la Protection des Données (RGPD), merci de nous confirmer votre accord en répondant simplement "Oui, j'accepte" à cet email.
+
+Informations sur le traitement de vos données (RGPD) :
+
+• Finalité : Vos données (nom, prénom, adresse email et configuration technique) sont utilisées uniquement pour gérer votre participation au programme Bêta-Testeurs d'Afendar-Games, vous inviter à tester la plateforme web et nos futurs jeux, et recueillir vos avis.
+• Confidentialité : Vos informations ne seront jamais vendues ni partagées à des tiers. Dans nos documents techniques de développement, vous êtes identifié uniquement par un code anonyme.
+• Durée de conservation : Vous restez inscrit tant que vous participez à nos tests. Sans réponse ou activité de votre part pendant 2 ans, vos données seront automatiquement supprimées.
+• Vos droits : Vous êtes libre de participer uniquement aux tests qui vous intéressent. Vous pouvez également quitter le programme et demander la suppression immédiate de vos données à tout moment en répondant simplement à cet email.
+
+Dès réception de votre réponse, je vous enverrai le lien d'accès pour démarrer !
+
+À très vite,
+Afendar
+Créateur d'Afendar-Games
+```
+
+### Comment stocker la preuve de ce consentement ?
+
+En cas de contrôle de la CNIL ou de demande d'un utilisateur, vous devez pouvoir prouver quand et comment la personne a dit oui. Voici la méthode la plus simple et gratuite :
+
+1. Si vous passez par email (comme avec le modèle ci-dessus) :
+	- Créez un dossier dédié dans votre boîte mail (ex: Preuves_Consentement_Beta).
+	- Déplacez-y chaque réponse "Oui, j'accepte" des testeurs. Ne les supprimez pas tant que le testeur est actif.
+	- Notez la date de réception dans la colonne Date_Consentement de votre fichier Excel, et écrivez "Réponse email" dans Source_Consentement.
+2. Si vous utilisez un formulaire en ligne (Google Forms, Tally, Typeform) :
+	- Ajoutez une case à cocher obligatoire (non pré-cochée) avec le texte de consentement.
+	- L'outil génère automatiquement un tableau des réponses avec l'horodatage précis (date et heure de soumission). Conservez l'export CSV de ce formulaire dans le même dossier sécurisé que votre fichier Excel.
+
+Règle de nettoyage : Dès que vous supprimez la ligne d'un testeur dans votre fichier Excel (à la fin de la bêta ou s'il se désinscrit), pensez à supprimer également son email de preuve dans votre boîte mail.
+
+---
+
 ## ANNONCES SUR SERVEUR DISCORD (DEVLOGS une fois par mois)
 
 - [x] Les doodles [release 0.7](#juin-2027-version-07-arcade-et-mini-jeux)
+- [ ] L'accueil avec tous les encarts nouvellement créé pour tous le monde
 - [ ] Le profil et l'espace personnel [release 0.2](#janvier-2027-version-02-authentification-et-comptes) et [release 0.3](#fevrier-2027-version-03-profils-et-espace-personnel)
 - [ ] Mes jeux Favori et Mes jeux suivi et Reviews [release 0.5](#avril-2027-version-05-favoris-suivi-et-reviews)
 - [ ] Amélioration du catalogue et de la page des jeux [release 0.4](#mars-2027-version-04-catalogue-de-jeux)

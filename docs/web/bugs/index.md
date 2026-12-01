@@ -6,7 +6,7 @@ hide:
 
 <div class="project-hero project-hero--bugs" markdown>
 
-## 🐛 Afendar Bugs
+## <i class="fa-solid fa-bug"></i> Afendar Bugs
 
 Application dédiée à la gestion et au suivi des anomalies du projet Afendar.
 
@@ -22,7 +22,7 @@ Cette section de la documentation sera progressivement enrichie avec les procéd
 
 <div class="project-doc-card project-doc-card--soon" markdown>
 
-### 🐛 Gestion des bugs
+### <i class="fa-solid fa-bug"></i> Gestion des bugs
 
 Documentation du processus de gestion des anomalies.
 
@@ -32,7 +32,7 @@ Documentation du processus de gestion des anomalies.
 
 <div class="project-doc-card project-doc-card--soon" markdown>
 
-### 🔍 Debug
+### <i class="fa-solid fa-magnifying-glass"></i> Debug
 
 Procédures et outils utilisés pour diagnostiquer les problèmes.
 
@@ -42,7 +42,7 @@ Procédures et outils utilisés pour diagnostiquer les problèmes.
 
 <div class="project-doc-card project-doc-card--soon" markdown>
 
-### 🚀 Déploiement et correction
+### <i class="fa-solid fa-rocket"></i> Déploiement et correction
 
 Processus de correction et de mise en production des bugs.
 

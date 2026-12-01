@@ -1,0 +1,26 @@
+# --- MkDocs ---
+# Dossier de build généré par la commande `mkdocs build`
+/site/
+# Cache des plugins (ex: mkdocs-material, social cards, git-revision-date...)
+.cache/
+
+# --- Python & Hooks ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+
+# --- Éditeurs de code (IDE) ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Système d'exploitation ---
+.DS_Store
+Thumbs.db

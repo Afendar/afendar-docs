@@ -2,17 +2,21 @@ site_name: Afendar Documentation
 site_description: Technical documentation for Afendar projects
 site_author: Afendar
 site_url: http://afendar-docs.local
+copyright: "© {year} Afendar Games — Documentation technique"
 
 theme: 
   name: material
   favicon: images/favicon.ico
   logo: images/logo.png
   language: fr
+  custom_dir: overrides
 
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.expand
+    - navigation.indexes
     - navigation.top
     - search.suggest
     - search.highlight
@@ -40,6 +44,7 @@ plugins:
 
 hooks:
   - hooks/progress.py
+  - hooks/dynamic_tabs.py
 
 markdown_extensions:
   - admonition
@@ -61,6 +66,9 @@ markdown_extensions:
   - attr_list
   - md_in_html
 
+extra:
+  doc_version: "v3.5.2"
+
 extra_css:
   - assets/swagger-ui/swagger-ui.css
   - stylesheets/extra.css
@@ -70,18 +78,26 @@ extra_javascript:
   - javascripts/swagger-init.js
 
 nav:
-- Accueil: 
-    - Présentation: index.md
-    - Installation: install.md
-    - Configuration: configuration.md
-- API:
-    - Présentation: api/index.md
-- Administration:
-    - Présentation: admin/index.md
-- Front:
-    - Présentation: front/index.md
-- Bugs:
-    - Présentation: bugs/index.md
+- Accueil: index.md
+- Plateforme Web:
+  - Vue d'ensemble: web/index.md
+  - API: web/api/index.md
+  - Administration: web/admin/index.md
+  - Front: web/front/index.md
+  - Bugs: web/bugs/index.md
+  - Installation: web/install.md
+  - Configuration: web/configuration.md
+- Nos Jeux:
+  - Catalogue: games/index.md
+  - Harmony World mini: games/harmonyworldmini/index.md
+  - Harmony World: games/harmonyworld/index.md
+  - LiveBastion: games/livebastion/index.md
+- Laboratoire:
+  - lab/index.md
+  - Prototypes:
+    - lab/prototypes.md
+  - Architecture & Tests:
+    - lab/benchmarks.md
 
 watch:
   - hooks

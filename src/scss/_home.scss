@@ -1,112 +1,311 @@
 @use "variables";
 
-.home-hero {
-    padding: 3rem 2rem;
-    margin-bottom: 2rem;
-    border-radius: variables.$border-radius;
-
-    background: linear-gradient(
-        135deg,
-        var(--md-primary-fg-color),
-        var(--md-primary-fg-color--dark)
-    );
-
-    color: white;
-
-    h2 {
-        color: white;
-        margin-bottom: 0.5rem;
-    }
+// Thème Clair (par défaut dans Material)
+[data-md-color-scheme="default"] {
+  --af-card-bg: #ffffff;
+  --af-card-bg-hover: #f8fafc;
+  --af-hero-bg: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  --af-title-color: #0f172a;
+  --af-text-main: #1e293b;
+  --af-text-muted: #475569;
+  --af-border: rgba(15, 23, 42, 0.1);
+  --af-chip-bg: rgba(15, 23, 42, 0.04);
+  --af-card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
 }
 
-.home-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
-
-    a {
-        color: white;
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        padding: 0.6rem 1rem;
-        border-radius: 0.4rem;
-        text-decoration: none;
-
-        &:hover {
-            background: rgba(255, 255, 255, 0.12);
-        }
-    }
+// Thème Sombre (slate dans Material)
+[data-md-color-scheme="slate"] {
+  --af-card-bg: #111922;
+  --af-card-bg-hover: #16212d;
+  --af-hero-bg: linear-gradient(135deg, #132230 0%, #0d161f 60%, #102a38 100%);
+  --af-title-color: #ffffff;
+  --af-text-main: #f1f5f9;
+  --af-text-muted: #94a3b8;
+  --af-border: rgba(255, 255, 255, 0.08);
+  --af-chip-bg: rgba(255, 255, 255, 0.04);
+  --af-card-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+// Grille adaptative (3 colonnes sur l'accueil, 2 colonnes pour les 4 briques Web)
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  &--4col {
+    grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    margin: 2rem 0;
-}
 
-.project-card {
-    padding: 1.5rem;
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: variables.$border-radius;
-    background: var(--md-default-bg-color);
-    position: relative;
-    transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-        
-    &:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--md-shadow-z2);
-        border-color: var(--project-color);
+    .portal-card {
+      padding: 1.25rem;
     }
 
     h3 {
-        margin-top: 0;
+      font-size: 1.2rem;
     }
 
-    p {
-        line-height: 1.6;
+    // Passe en 2x2 sur tablette / écran moyen
+    @media (max-width: 1180px) {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .project-card__link {
-        display: inline-block;
-
-        margin-top: 0.75rem;
-
-        color: var(--project-color);
-
-        font-weight: 600;
-        text-decoration: none;
-
-        &:hover {
-            text-decoration: underline;
-        }
+    // Passe en 1 colonne sur mobile
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
     }
-}
+  }
 
-.project-card--api {
-    --project-color: #{variables.$api-color};
-}
+  &--2col {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-.project-card--admin {
-    --project-color: #{variables.$admin-color};
-}
-
-.project-card--front {
-    --project-color: #{variables.$front-color};
-}
-
-.project-card--bugs {
-    --project-color: #{variables.$bugs-color};
-}
-
-@media screen and (max-width: 768px) {
-    .project-grid {
-        grid-template-columns: 1fr;
+  @media (max-width: 960px) {
+    &:not(&--4col) {
+      grid-template-columns: 1fr;
     }
+  }
+}
 
-    .home-hero {
-        padding: 2rem 1.25rem;
+// Carte générique pilotée par --card-color
+.portal-card {
+  --card-color: #{variables.$primary-light};
+  --card-color-dark: #{variables.$primary-dark};
+  --card-text-contrast: #06121a;
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--card-color) 25%, var(--af-border));
+  box-shadow: var(--af-card-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  // Halo lumineux radial identique à .project-hero
+  &::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    right: -15%;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--card-color) 18%, transparent) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  // Place tout le contenu au-dessus du halo décoratif
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--card-color) 60%, transparent);
+    box-shadow:
+      0 14px 32px rgba(0, 0, 0, 0.25),
+      0 0 0 1px color-mix(in srgb, var(--card-color) 20%, transparent);
+
+    &::after {
+      transform: scale(1.12);
     }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    align-self: flex-start;
+    background-color: var(--card-color);
+    color: var(--card-text-contrast);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+  }
+
+  h3 {
+    color: var(--af-title-color);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 0.6rem;
+  }
+
+  > p:first-of-type {
+    color: var(--af-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 0 0 1.1rem;
+  }
+
+  > p:last-child {
+    margin-top: auto;
+    margin-bottom: 0;
+  }
+}
+
+[data-md-color-scheme="default"] .portal-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-color) 8%, #ffffff) 0%,
+    #ffffff 60%,
+    color-mix(in srgb, var(--card-color) 12%, #f8fafc) 100%
+  );
+}
+
+[data-md-color-scheme="slate"] .portal-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-color-dark) 32%, #111922) 0%,
+    #111922 60%,
+    color-mix(in srgb, var(--card-color) 14%, #111922) 100%
+  );
+  box-shadow: var(--af-card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.portal-group {
+  padding: 0.85rem 0;
+  margin: 0 0 1.25rem;
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--af-text-muted);
+    margin-bottom: 0.65rem;
+
+    // Ligne horizontale qui prolonge le label à droite
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--af-border);
+    }
+  }
+}
+
+// Variantes de couleurs par projet (alignées sur _variables.scss)
+.portal-card--api {
+  --card-color: #{variables.$api-color};
+  --card-color-dark: #{variables.$api-color-dark};
+}
+
+.portal-card--admin {
+  --card-color: #{variables.$admin-color};
+  --card-color-dark: #{variables.$admin-color-dark};
+}
+
+.portal-card--front {
+  --card-color: #{variables.$front-color};
+  --card-color-dark: #{variables.$front-color-dark};
+  --card-text-contrast: #ffffff;
+}
+
+.portal-card--bugs {
+  --card-color: #{variables.$bugs-color};
+  --card-color-dark: #{variables.$bugs-color-dark};
+}
+
+.portal-card--bastion {
+  --card-color: #{variables.$bastion-color};
+  --card-color-dark: #{variables.$bastion-color-dark};
+  --card-text-contrast: #ffffff;
+}
+
+.portal-card--hw {
+  --card-color: #{variables.$hw-color};
+  --card-color-dark: #{variables.$hw-color-dark};
+}
+
+.portal-card--hwmini {
+  --card-color: #{variables.$hwmini-color};
+  --card-color-dark: #{variables.$hwmini-color-dark};
+}
+
+// Mini-tuiles (Chips) pour remplacer la liste en ligne
+.portal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.65rem;
+  column-gap: 0.5rem;
+  align-items: center;
+
+  p {
+    display: contents;
+    margin: 0;
+  }
+}
+
+.portal-chip {
+  --chip-color: #{variables.$primary-light};
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--af-text-main) !important;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+
+  i {
+    color: var(--chip-color);
+    font-size: 0.8rem;
+  }
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--chip-color) 16%, transparent);
+    border-color: color-mix(in srgb, var(--chip-color) 50%, transparent);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+
+  &--api   { --chip-color: #{variables.$api-color}; }
+  &--admin { --chip-color: #{variables.$admin-color}; }
+  &--front { --chip-color: #{variables.$front-color}; }
+  &--bugs  { --chip-color: #{variables.$bugs-color}; }
+  &--bastion { --chip-color: #{variables.$bastion-color}; }
+  &--hw      { --chip-color: #{variables.$hw-color}; }
+  &--hwmini  { --chip-color: #{variables.$hwmini-color}; }
+}
+
+// Bouton d'action qui hérite automatiquement de --card-color
+.portal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  white-space: nowrap;
+  background-color: var(--card-color) !important;
+  color: var(--card-text-contrast) !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  text-decoration: none !important;
+  transition: filter 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
 }

@@ -6,7 +6,7 @@ hide:
 
 <div class="project-hero project-hero--api" markdown>
 
-## 🔌 Afendar API
+## <i class="fa-solid fa-plug"></i> Afendar API
 
 API backend principale de la plateforme Afendar.
 

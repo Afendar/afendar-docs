@@ -1,141 +1,92 @@
+---
 hide:
-    - toc
-    - navigation
-
-# Bienvenue sur la documentation Afendar
-
-<div class="home-hero" markdown>
-
-## Documentation technique Afendar
-
-Bienvenue dans la documentation technique des projets **Afendar Games**.
-
-Cette documentation centralise l'installation, la configuration et l'utilisation des différents composants de la plateforme.
-
-<div class="home-actions" markdown>
-[🚀 Commencer l'installation](install.md)
-[⚙️ Configuration](configuration.md)
-[📅 Roadmap](roadmap.md)
-</div>
-
-</div>
-
+  - toc
+  - navigation
 ---
 
-## Architecture du projet
+<div class="afendar-portal" markdown>
 
-Afendar Games est composé de plusieurs projets complémentaires :
+<div class="portal-hero" markdown>
 
-<div class="project-grid" markdown>
+# Écosystème <span class="text-cyan">Afendar Games</span>
 
-<div class="project-card project-card--api" markdown>
+Portail centralisant l'architecture web, la documentation technique des jeux et les projets de recherche & développement.
+</div>
 
-### 🔌 API
+<div class="portal-section-header" markdown>
+## Explorer par <span class="text-cyan">univers</span>
+</div>
 
-API backend principale du projet.
+<div class="portal-grid" markdown>
 
-Elle fournit les services nécessaires aux applications Afendar et gère notamment :
+<div class="portal-card portal-card--web" markdown>
+<span class="portal-card__badge"><i class="fa-solid fa-earth-americas"></i> INFRASTRUCTURE</span>
 
-- l'authentification
-- les données métier
-- les utilisateurs
-- les communications avec MySQL et Redis
-- les endpoints REST
+### Plateforme Web
 
-[Voir la documentation API →](api/index.md)
+Services backend, interfaces d'administration, portail joueur et suivi des anomalies.
+
+<div class="portal-group" markdown>
+<span class="portal-group__label">Briques</span>
+<div class="portal-chips" markdown>
+[<i class="fa-solid fa-plug"></i> API](web/api/index.md){ .portal-chip .portal-chip--api }
+[<i class="fa-solid fa-desktop"></i> Admin](web/admin/index.md){ .portal-chip .portal-chip--admin }
+[<i class="fa-solid fa-window-maximize"></i> Front](web/front/index.md){ .portal-chip .portal-chip--front }
+[<i class="fa-solid fa-bug"></i> Bugs](web/bugs/index.md){ .portal-chip .portal-chip--bugs }
+</div>
+<span class=portal-group__label>Stack</span> 
+<div class="portal-chips" markdown>
+REST, MySQL, Redis, Auth
+</div>
+</div>
+
+[Explorer la Plateforme Web →](web/index.md){ .portal-btn }
+</div>
+
+<div class="portal-card portal-card--games" markdown>
+<span class="portal-card__badge"><i class="fa-solid fa-gamepad"></i> PRODUCTIONS</span>
+
+### Nos Jeux
+
+Architecture client, game design, pipelines de build et intégration des services Afendar.
+
+<div class="portal-group" markdown>
+<span class="portal-group__label">Titres</span>
+<div class="portal-chips" markdown>
+[<i class="fa-solid fa-gamepad"></i> Harmony World mini](games/harmonyworldmini/index.md){ .portal-chip .portal-chip--hwmini }
+[<i class="fa-solid fa-globe"></i> Harmony World](games/harmonyworld/index.md){ .portal-chip .portal-chip--hw }
+[<i class="fa-solid fa-shield-halved"></i> Live Bastion](games/livebastion/index.md){ .portal-chip .portal-chip--bastion }
+</div>
+<span class="portal-group__label">Focus</span>
+<div class="portal-chips" markdown>
+Gameplay, multijoueur, builds
+</div>
+</div>
+
+[Découvrir les Jeux →](games/index.md){ .portal-btn }
+</div>
+
+<div class="portal-card portal-card--lab" markdown>
+<span class="portal-card__badge"><i class="fa-solid fa-flask"></i> R&D INTERNE</span>
+
+### Laboratoire
+
+Espace d'expérimentation, prototypes techniques, benchmarks et outils en validation.
+
+<div class="portal-group" markdown>
+<span class="portal-group__label">Axes</span>
+<div class="portal-chips" markdown>
+Preuves de concept, tests moteurs
+</div>
+<span class="portal-group__label">Statut</span>
+<div class="portal-chips" markdown>
+Expérimental / Sandbox
+</div>
+</div>
+
+[Entrer dans le Laboratoire →](lab/index.md){ .portal-btn }
+</div>
 
 </div>
 
-<div class="project-card project-card--admin" markdown>
-
-### 🖥️ Administration
-
-Interface d'administration permettant de gérer les données et la configuration de la plateforme.
-
-- gestion des utilisateurs
-- administration des données
-- configuration
-- outils internes
-
-[Voir la documentation Admin →](admin/index.md)
-
 </div>
-
-<div class="project-card project-card--bugs" markdown>
-
-### 🐛 Bugs
-
-Application dédiée au suivi et à la gestion des bugs.
-
-Elle permet notamment de centraliser :
-
-- les anomalies
-- les tickets
-- leur état
-- les informations de debug
-- le suivi des corrections
-
-[Voir la documentation Bugs →](bugs/index.md)
-
-</div>
-
-<div class="project-card project-card--front" markdown>
-
-### 🌐 Front
-
-Application frontend principale d'Afendar.
-
-Cette section présente notamment :
-
-- l'installation
-- le développement local
-- la configuration
-- l'architecture frontend
-- le déploiement
-
-[Voir la documentation Front →](front/index.md)
-
-</div>
-
-</div>
-
-[Voir les diagrammes d'architectures →](architecture/index.md)
-
----
-
-## Développement de la documentation
-
-La documentation utilise MkDocs Material.
-
-Le service Docker monte directement le repository afendar-docs, ce qui permet de bénéficier du rechargement automatique lors de la modification des fichiers Markdown.
-
-Pour consulter les logs :
-
-```bash
-docker compose logs -f docs
-```
-
-La documentation est disponible à :
-
-```
-http://afendar-docs.local:8080
-```
-
-### Strucuture de la documentation
-
-```
-afendar-docs/
-├── docs/
-│   ├── index.md
-│   ├── api/
-│   │   └── index.md
-│   ├── admin/
-│   │   └── index.md
-│   ├── front/
-│   │   └── index.md
-│   ├── bugs/
-│   │   └── index.md
-│   └── stylesheets/
-│       └── extra.css
-└── mkdocs.yml
-```

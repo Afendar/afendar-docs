@@ -125,4 +125,4 @@ et on configurera le déclenchement uniquement quand tu souhaites debugger.
 
 C'est une méthode de diagnostic beaucoup plus fiable.
 
-On peut également utiliser le paramètre ?XDEBUG_TRIGGER=1 pour les appels Ajax.
+On peut également utiliser le paramètre `?XDEBUG_TRIGGER=1` pour les appels Ajax.

@@ -56,3 +56,58 @@ li small {
 
 [data-md-color-scheme="default"] .md-typeset table thead { background-color: #{variables.$table-header-bg-color}; }
 [data-md-color-scheme="slate"] .md-typeset table thead { background-color: #{variables.$table-header-bg-color-dark}; }
+
+.md-footer-meta__inner {
+  width: 100%;
+}
+
+.md-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.78rem;
+  color: var(--md-footer-fg-color--light);
+}
+
+.af-footer-left,
+.af-footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.af-footer-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: variables.$primary-light;
+  background-color: color-mix(in srgb, #{variables.$primary-light} 10%, transparent);
+  border: 1px solid color-mix(in srgb, #{variables.$primary-light} 25%, transparent);
+
+  i {
+    font-size: 0.68rem;
+    opacity: 0.85;
+  }
+}
+
+.af-footer-sep {
+  opacity: 0.35;
+}
+
+@media screen and (max-width: 768px) {
+  .md-copyright {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

@@ -6,7 +6,7 @@ hide:
 
 <div class="project-hero project-hero--front" markdown>
 
-## 🌐 Afendar Front
+## <i class="fa-solid fa-window-maximize"></i> Afendar Front
 
 Application frontend principale de la plateforme Afendar.
 

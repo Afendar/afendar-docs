@@ -1,30 +1,31 @@
 @use "variables";
 
 .project-hero {
+    --hero-color: #{variables.$primary-light};
+    --hero-color-dark: #{variables.$primary-dark};
+
     position: relative;
     overflow: hidden;
     margin: 0 0 2.5rem;
-    padding: 3rem;
+    padding: 2.75rem 3rem;
     border-radius: variables.$border-radius;
-    background:
-        linear-gradient(
-            135deg,
-            var(--md-primary-fg-color),
-            var(--md-primary-fg-color--dark)
-        );
-    color: white;
-    box-shadow: var(--md-shadow-z2);
+    border: 1px solid color-mix(in srgb, var(--hero-color) 35%, transparent);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
-    // Decorative background
+    // Halo lumineux subtil en arrière-plan
     &::after {
         content: "";
         position: absolute;
         top: -40%;
         right: -10%;
-        width: 320px;
-        height: 320px;
+        width: 360px;
+        height: 360px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.08);
+        background: radial-gradient(
+            circle,
+            color-mix(in srgb, var(--hero-color) 22%, transparent) 0%,
+            transparent 70%
+        );
         pointer-events: none;
     }
 
@@ -34,22 +35,92 @@
     }
 
     h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
         margin-top: 0;
-        color: white;
+        margin-bottom: 1rem;
         font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+
+        i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            color: var(--hero-color);
+            background: color-mix(in srgb, var(--hero-color) 16%, transparent);
+            border: 1px solid color-mix(in srgb, var(--hero-color) 35%, transparent);
+            flex-shrink: 0;
+        }
+    }
+
+    // Premier paragraphe = accroche principale
+    > p:first-of-type {
+        font-size: 1.12rem;
+        font-weight: 600;
+        margin-bottom: 0.65rem;
     }
 
     p {
         max-width: 800px;
         margin-bottom: 0;
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         line-height: 1.7;
     }
 }
 
+// Thème Clair (default)
+[data-md-color-scheme="default"] .project-hero {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--hero-color) 10%, #ffffff) 0%,
+        #ffffff 65%,
+        color-mix(in srgb, var(--hero-color) 14%, #f8fafc) 100%
+    );
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 
-// Variantes
+    h2 {
+        color: #0f172a;
+    }
+
+    > p:first-of-type {
+        color: #1e293b;
+    }
+
+    p {
+        color: #475569;
+    }
+}
+
+// Thème Sombre (slate)
+[data-md-color-scheme="slate"] .project-hero {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--hero-color-dark) 42%, #0f172a) 0%,
+        #111922 60%,
+        color-mix(in srgb, var(--hero-color) 16%, #111922) 100%
+    );
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    h2 {
+        color: #ffffff;
+    }
+
+    > p:first-of-type {
+        color: #f1f5f9;
+    }
+
+    p {
+        color: #94a3b8;
+    }
+}
+
+// Variantes par projet
 
 .project-hero--api {
     --hero-color: #{variables.$api-color};
@@ -71,15 +142,6 @@
     --hero-color-dark: #{variables.$bugs-color-dark};
 }
 
-.project-hero[class*="project-hero--"] {
-    background:
-        linear-gradient(
-            135deg,
-            var(--hero-color, var(--md-primary-fg-color)),
-            var(--hero-color-dark, var(--md-primary-fg-color--dark))
-        );
-}
-
 .project-content-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -95,10 +157,20 @@
 
         h2 {
             font-size: 1.6rem;
+
+            i {
+                width: 2.2rem;
+                height: 2.2rem;
+                font-size: 1rem;
+            }
+        }
+
+        > p:first-of-type {
+            font-size: 1.02rem;
         }
 
         p {
-            font-size: 1rem;
+            font-size: 0.96rem;
         }
     }
 }

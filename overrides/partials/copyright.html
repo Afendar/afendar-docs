@@ -1,0 +1,21 @@
+<div class="md-copyright">
+  <div class="af-footer-left">
+    {% if config.copyright %}
+      <span class="md-copyright__highlight">{{ config.copyright }}</span>
+    {% endif %}
+  </div>
+
+  <div class="af-footer-right">
+    {% if config.extra.doc_version %}
+      <span class="af-footer-version" title="Version de la documentation">
+        <i class="fa-solid fa-code-branch"></i> {{ config.extra.doc_version }}
+      </span>
+    {% endif %}
+    {% if not config.extra.generator == false %}
+      <span class="af-footer-sep">•</span>
+      <span class="af-footer-made">
+        Propulsé par <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">Material for MkDocs</a>
+      </span>
+    {% endif %}
+  </div>
+</div>
