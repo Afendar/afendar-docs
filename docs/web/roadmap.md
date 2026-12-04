@@ -66,8 +66,7 @@ hide:
 
 #### Inscription
 
-- [ ] Créer la page d'inscription `/register`.
-- [ ] Créer le formulaire d'inscription.
+- [x] Créer le formulaire d'inscription.
 - [ ] Vérifier l'unicité de l'adresse e-mail.
 - [ ] Vérifier l'unicité du nom d'utilisateur.
 - [ ] Ajouter la validation des mots de passe.
@@ -92,7 +91,7 @@ hide:
 
 #### Release 0.2
 
-- [ ] Tester l'inscription.
+- [x] Tester l'inscription.
 - [x] Tester la connexion et la déconnexion.
 - [ ] Tester la récupération de mot de passe.
 - [ ] Publier le système de comptes.
@@ -116,11 +115,11 @@ hide:
 
 - [x] Créer la page `/account`.
 - [x] Afficher les informations du compte.
-- [ ] Afficher les jeux favoris.
-- [ ] Afficher les jeux suivis.
+- [x] Afficher les jeux favoris.
+- [x] Afficher les jeux suivis.
 - [ ] Afficher les derniers scores.
 - [ ] Afficher l'activité récente.
-- [ ] Ajouter des raccourcis vers les différentes sections.
+- [x] Ajouter des raccourcis vers les différentes sections.
 
 #### Paramètres
 
@@ -193,14 +192,14 @@ hide:
 #### Favoris
 
 - [x] Ajouter un bouton « Ajouter aux favoris ».
-- [ ] Créer `/account/favorites`.
+- [x] Créer `/account/favorites`.
 - [ ] Enregistrer les favoris en base de données.
 - [ ] Permettre de retirer un jeu des favoris.
 
 #### Jeux suivis
 
 - [x] Ajouter un bouton « Suivre ce jeu ».
-- [ ] Créer `/account/following`.
+- [x] Créer `/account/following`.
 - [ ] Enregistrer les jeux suivis.
 - [ ] Préparer les notifications liées aux jeux suivis.
 
@@ -329,7 +328,7 @@ hide:
 
 #### Bibliothèque
 
-- [ ] Créer `/account/library`.
+- [x] Créer `/account/library`.
 - [ ] Afficher les jeux accessibles à l'utilisateur.
 - [ ] Distinguer les jeux gratuits et les jeux possédés.
 - [ ] Ajouter les jeux obtenus en bêta-test.
@@ -361,22 +360,22 @@ hide:
 
 #### Notifications internes
 
-- [ ] Créer `/account/notifications`.
-- [ ] Ajouter les notifications de nouveaux jeux.
-- [ ] Ajouter les notifications de mises à jour.
-- [ ] Ajouter les notifications de changelog.
-- [ ] Ajouter les notifications de nouveaux mini-jeux.
-- [ ] Ajouter les notifications de réponses aux commentaires.
-- [ ] Ajouter les notifications de réponses aux suggestions.
-- [ ] Ajouter les notifications de modération.
+- [x] Créer `/account/notifications`.
+- [x] Ajouter les notifications de nouveaux jeux.
+- [x] Ajouter les notifications de mises à jour.
+- [x] Ajouter les notifications de changelog.
+- [x] Ajouter les notifications de nouveaux mini-jeux.
+- [x] Ajouter les notifications de réponses aux commentaires.
+- [x] Ajouter les notifications de réponses aux suggestions.
+- [x] Ajouter les notifications de modération.
 
 #### Interface
 
-- [ ] Ajouter une icône de notifications dans la navigation.
-- [ ] Afficher le nombre de notifications non lues.
-- [ ] Ajouter le marquage comme lu.
-- [ ] Ajouter le marquage de toutes les notifications comme lues.
-- [ ] Ajouter un historique des notifications.
+- [x] Ajouter une icône de notifications dans la navigation.
+- [x] Afficher le nombre de notifications non lues.
+- [x] Ajouter le marquage comme lu.
+- [x] Ajouter le marquage de toutes les notifications comme lues.
+- [x] Ajouter un historique des notifications.
 
 #### Préférences
 
